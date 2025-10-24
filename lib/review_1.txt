@@ -1,0 +1,18 @@
+Tạo file app_color (AppColor) định nghĩa các màu
+TextStyle
+BoxShadow
+Gradients
+Đường dẫn ảnh
+
+Khai báo hằng số
+
+sửa call api màn detail
+
+BTVN:
+1. Copy project ra bản sao 1 sau đó mới tiếp tục sửa.
+2. Tìm hiểu thư viện bloc, áp dụng bloc vào project: https://pub.dev/packages/flutter_bloc
+
+3. Nếu có thời gian, tìm hiểu và áp dụng thư viện build_runner + json_annotation
+https://pub.dev/packages/build_runner
+https://pub.dev/packages/json_annotation
+

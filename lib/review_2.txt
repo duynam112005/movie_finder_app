@@ -1,0 +1,5 @@
+Tìm hiểu 2 thư viện: json_annotation, freezed, build_runner
+
+Tìm hiểu về Dio + retrofit
+
+Tìm hiểu Bloc: như ảnh (lưu về máy rồi trả lời hết các câu hỏi + áp dụng vào project để project đúng chuẩn Bloc)

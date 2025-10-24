@@ -1,0 +1,9 @@
+Chọn 1 trong 2 thư viện JsonSerezable hoặc Freeze để áp dụng vào model.
+
+Sử dụng lại Dio
+
+Sửa lại cấu trúc bloc sử dụng trong màn hình
+------
+
+Học cách sử dụng git: pull, push, commit.
+
