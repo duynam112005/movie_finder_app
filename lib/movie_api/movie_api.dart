@@ -1,17 +1,19 @@
 
 import 'package:dio/dio.dart' hide Headers;
-import 'package:movie_finder_app/models/credit_response/credit_response.dart';
-import 'package:movie_finder_app/models/movie_response/movie_response.dart';
-import 'package:movie_finder_app/models/models_api/models_api.dart';
 import 'package:retrofit/retrofit.dart';
 
-part 'movie_api.g.dart';
+import '../core/api_constants.dart';
+import '../models/entities/movie_entity/movie_entity.dart';
+import '../models/responses/credit_response/credit_response.dart';
+import '../models/responses/movie_response/movie_response.dart';
 
-@RestApi(baseUrl: "https://api.themoviedb.org/3/movie")
+part "movie_api.g.dart";
+
+@RestApi(baseUrl: ApiConstants.baseUrl)
 abstract class MovieApi {
   factory MovieApi(Dio dio, {String? baseUrl}) = _MovieApi;
 
-  @GET("/popular")
+  @GET("/movie/popular")
   @Headers(<String, dynamic>{
     'Accept': 'application/json',
     'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZmNhYWNjYThjYzIzMWM0YzJkMDc1ZGJhMTZkM2Q2MiIsInN1YiI6IjVmODM4YzJhOTVjMGFmMDAzOTdkZjU3ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.LPPQ2_7C3rBT4BPC4c3F2SShBkgpyFeS4X20k2oEUO4',
@@ -21,7 +23,7 @@ abstract class MovieApi {
       @Query('page') int page//&page
       );
 
-  @GET("/upcoming")
+  @GET("/movie/upcoming")
   @Headers(<String, dynamic>{
     'Accept': 'application/json',
     'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZmNhYWNjYThjYzIzMWM0YzJkMDc1ZGJhMTZkM2Q2MiIsInN1YiI6IjVmODM4YzJhOTVjMGFmMDAzOTdkZjU3ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.LPPQ2_7C3rBT4BPC4c3F2SShBkgpyFeS4X20k2oEUO4',
@@ -31,7 +33,7 @@ abstract class MovieApi {
       @Query('page') int page
       );
 
-  @GET('/{movieId}')
+  @GET('/movie/{movieId}')
   @Headers(<String, dynamic>{
     'Accept': 'application/json',
     'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZmNhYWNjYThjYzIzMWM0YzJkMDc1ZGJhMTZkM2Q2MiIsInN1YiI6IjVmODM4YzJhOTVjMGFmMDAzOTdkZjU3ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.LPPQ2_7C3rBT4BPC4c3F2SShBkgpyFeS4X20k2oEUO4',
@@ -41,7 +43,7 @@ abstract class MovieApi {
       @Query('language') String language
       );
 
-  @GET('/{movieId}/credits')
+  @GET('/movie/{movieId}/credits')
   @Headers(<String, dynamic>{
     'Accept': 'application/json',
     'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZmNhYWNjYThjYzIzMWM0YzJkMDc1ZGJhMTZkM2Q2MiIsInN1YiI6IjVmODM4YzJhOTVjMGFmMDAzOTdkZjU3ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.LPPQ2_7C3rBT4BPC4c3F2SShBkgpyFeS4X20k2oEUO4',

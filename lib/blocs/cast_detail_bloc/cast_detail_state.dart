@@ -1,0 +1,15 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:movie_finder_app/models/enums/loading_status.dart';
+
+import '../../models/responses/credit_response/credit_response.dart';
+
+part 'cast_detail_state.freezed.dart';
+
+@freezed
+abstract class CastDetailState with _$CastDetailState {
+  const factory CastDetailState({
+    @Default(LoadingStatus.init) LoadingStatus? loadingStatus,
+    CreditResponse? castDetail,
+    String? error,
+  })=_CastDetailState;
+}

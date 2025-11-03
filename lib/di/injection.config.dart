@@ -12,11 +12,13 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:movie_finder_app/cast_detail/cast_detail_bloc.dart' as _i614;
+import 'package:movie_finder_app/blocs/cast_detail_bloc/cast_detail_bloc.dart'
+    as _i251;
+import 'package:movie_finder_app/blocs/home_bloc/home_bloc.dart' as _i609;
+import 'package:movie_finder_app/blocs/movie_detail_bloc/movie_detail_bloc.dart'
+    as _i572;
 import 'package:movie_finder_app/di/register_module.dart' as _i555;
-import 'package:movie_finder_app/home/home_bloc.dart' as _i467;
 import 'package:movie_finder_app/movie_api/movie_api.dart' as _i819;
-import 'package:movie_finder_app/movie_detail/movie_detail_bloc.dart' as _i339;
 import 'package:movie_finder_app/movie_repository/movie_repository.dart'
     as _i178;
 
@@ -33,16 +35,16 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.movieApi(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i178.MovieRepository>(
-      () => _i178.MovieRepository(gh<_i819.MovieApi>()),
+      () => _i178.MovieRepositoryImpl(gh<_i819.MovieApi>()),
     );
-    gh.factory<_i467.HomeBloc>(
-      () => _i467.HomeBloc(gh<_i178.MovieRepository>()),
+    gh.factory<_i609.HomeBloc>(
+      () => _i609.HomeBloc(gh<_i178.MovieRepository>()),
     );
-    gh.factory<_i614.CastDetailBloc>(
-      () => _i614.CastDetailBloc(gh<_i178.MovieRepository>()),
+    gh.factory<_i251.CastDetailBloc>(
+      () => _i251.CastDetailBloc(gh<_i178.MovieRepository>()),
     );
-    gh.factory<_i339.MovieDetailBloc>(
-      () => _i339.MovieDetailBloc(gh<_i178.MovieRepository>()),
+    gh.factory<_i572.MovieDetailBloc>(
+      () => _i572.MovieDetailBloc(gh<_i178.MovieRepository>()),
     );
     return this;
   }
