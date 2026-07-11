@@ -12,7 +12,7 @@ part of 'movie_api.dart';
 
 class _MovieApi implements MovieApi {
   _MovieApi(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'https://api.themoviedb.org/3/movie';
+    baseUrl ??= 'https://api.themoviedb.org/3';
   }
 
   final Dio _dio;
@@ -39,7 +39,7 @@ class _MovieApi implements MovieApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/popular',
+            '/movie/popular',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -74,7 +74,7 @@ class _MovieApi implements MovieApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/upcoming',
+            '/movie/upcoming',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -106,7 +106,7 @@ class _MovieApi implements MovieApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/${movieId}',
+            '/movie/${movieId}',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -138,7 +138,7 @@ class _MovieApi implements MovieApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/${movieId}/credits',
+            '/movie/${movieId}/credits',
             queryParameters: queryParameters,
             data: _data,
           )

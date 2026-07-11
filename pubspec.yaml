@@ -93,11 +93,6 @@ flutter:
     - assets/line_icon.svg
     - assets/IMDb_icon.svg
     - assets/share_icon.svg
-    - assets/chris_image.png
-    - assets/kat_image.png
-    - assets/tom_image.png
-    - assets/anthony_image.png
-    - assets/natalie_image.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
