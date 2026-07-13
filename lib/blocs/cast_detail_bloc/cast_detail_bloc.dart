@@ -20,7 +20,7 @@ class CastDetailBloc extends HydratedBloc<CastDetailEvent, CastDetailState> {
             final castDetail = await movieRepository.fetchCredit(event.movieId);
             emit(state.copyWith(loadingStatus: LoadingStatus.success, castDetail: castDetail));
           } catch (error) {
-            emit(state.copyWith(loadingStatus: LoadingStatus.failure, error: 'Error: $error'));
+            emit(state.copyWith(loadingStatus: LoadingStatus.failure, error: 'Error: ${error.toString()}'));
           }
         },
       );

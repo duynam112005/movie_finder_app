@@ -6,11 +6,11 @@ import 'package:movie_finder_app/core/app_image_paths.dart';
 import 'package:movie_finder_app/core/app_text_styles.dart';
 import 'package:movie_finder_app/models/enums/loading_status.dart';
 import 'package:movie_finder_app/models/entities/movie_entity/movie_entity.dart';
-import '../../blocs/cast_detail_bloc/cast_detail_bloc.dart';
-import '../../blocs/cast_detail_bloc/cast_detail_event.dart';
-import '../../blocs/cast_detail_bloc/cast_detail_state.dart';
-import '../../core/app_box_shadows.dart';
-import '../../di/injection.dart';
+import '../../../blocs/cast_detail_bloc/cast_detail_bloc.dart';
+import '../../../blocs/cast_detail_bloc/cast_detail_event.dart';
+import '../../../blocs/cast_detail_bloc/cast_detail_state.dart';
+import '../../../core/app_box_shadows.dart';
+import '../../../di/injection.dart';
 
 class CastDetailPage extends StatefulWidget {
   final int movieId;
@@ -67,7 +67,7 @@ class _CastDetailPageState extends State<CastDetailPage> {
                     if (state.loadingStatus == LoadingStatus.loading) {
                       return Center(child: CircularProgressIndicator());
                     } else if (state.loadingStatus == LoadingStatus.success) {
-                      final List<MovieEntity>? castDetail = state.castDetail?.cast;
+                      final List<MovieEntity>? castDetail = state.castDetail;
                       return ListView.builder(
                         padding: EdgeInsets.zero,
                         itemCount: castDetail?.length,

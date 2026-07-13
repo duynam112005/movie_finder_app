@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CastDetailState {
 
- LoadingStatus? get loadingStatus; CreditResponse? get castDetail; String? get error;
+ LoadingStatus? get loadingStatus; List<MovieEntity>? get castDetail; String? get error;
 /// Create a copy of CastDetailState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,12 +28,12 @@ $CastDetailStateCopyWith<CastDetailState> get copyWith => _$CastDetailStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CastDetailState&&(identical(other.loadingStatus, loadingStatus) || other.loadingStatus == loadingStatus)&&(identical(other.castDetail, castDetail) || other.castDetail == castDetail)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CastDetailState&&(identical(other.loadingStatus, loadingStatus) || other.loadingStatus == loadingStatus)&&const DeepCollectionEquality().equals(other.castDetail, castDetail)&&(identical(other.error, error) || other.error == error));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,loadingStatus,castDetail,error);
+int get hashCode => Object.hash(runtimeType,loadingStatus,const DeepCollectionEquality().hash(castDetail),error);
 
 @override
 String toString() {
@@ -48,11 +48,11 @@ abstract mixin class $CastDetailStateCopyWith<$Res>  {
   factory $CastDetailStateCopyWith(CastDetailState value, $Res Function(CastDetailState) _then) = _$CastDetailStateCopyWithImpl;
 @useResult
 $Res call({
- LoadingStatus? loadingStatus, CreditResponse? castDetail, String? error
+ LoadingStatus? loadingStatus, List<MovieEntity>? castDetail, String? error
 });
 
 
-$CreditResponseCopyWith<$Res>? get castDetail;
+
 
 }
 /// @nodoc
@@ -69,23 +69,11 @@ class _$CastDetailStateCopyWithImpl<$Res>
   return _then(_self.copyWith(
 loadingStatus: freezed == loadingStatus ? _self.loadingStatus : loadingStatus // ignore: cast_nullable_to_non_nullable
 as LoadingStatus?,castDetail: freezed == castDetail ? _self.castDetail : castDetail // ignore: cast_nullable_to_non_nullable
-as CreditResponse?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as List<MovieEntity>?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
-/// Create a copy of CastDetailState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$CreditResponseCopyWith<$Res>? get castDetail {
-    if (_self.castDetail == null) {
-    return null;
-  }
 
-  return $CreditResponseCopyWith<$Res>(_self.castDetail!, (value) {
-    return _then(_self.copyWith(castDetail: value));
-  });
-}
 }
 
 
@@ -167,7 +155,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LoadingStatus? loadingStatus,  CreditResponse? castDetail,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LoadingStatus? loadingStatus,  List<MovieEntity>? castDetail,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CastDetailState() when $default != null:
 return $default(_that.loadingStatus,_that.castDetail,_that.error);case _:
@@ -188,7 +176,7 @@ return $default(_that.loadingStatus,_that.castDetail,_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LoadingStatus? loadingStatus,  CreditResponse? castDetail,  String? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LoadingStatus? loadingStatus,  List<MovieEntity>? castDetail,  String? error)  $default,) {final _that = this;
 switch (_that) {
 case _CastDetailState():
 return $default(_that.loadingStatus,_that.castDetail,_that.error);case _:
@@ -208,7 +196,7 @@ return $default(_that.loadingStatus,_that.castDetail,_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LoadingStatus? loadingStatus,  CreditResponse? castDetail,  String? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LoadingStatus? loadingStatus,  List<MovieEntity>? castDetail,  String? error)?  $default,) {final _that = this;
 switch (_that) {
 case _CastDetailState() when $default != null:
 return $default(_that.loadingStatus,_that.castDetail,_that.error);case _:
@@ -223,11 +211,19 @@ return $default(_that.loadingStatus,_that.castDetail,_that.error);case _:
 @JsonSerializable()
 
 class _CastDetailState implements CastDetailState {
-  const _CastDetailState({this.loadingStatus = LoadingStatus.init, this.castDetail, this.error});
+  const _CastDetailState({this.loadingStatus = LoadingStatus.init, final  List<MovieEntity>? castDetail, this.error}): _castDetail = castDetail;
   factory _CastDetailState.fromJson(Map<String, dynamic> json) => _$CastDetailStateFromJson(json);
 
 @override@JsonKey() final  LoadingStatus? loadingStatus;
-@override final  CreditResponse? castDetail;
+ final  List<MovieEntity>? _castDetail;
+@override List<MovieEntity>? get castDetail {
+  final value = _castDetail;
+  if (value == null) return null;
+  if (_castDetail is EqualUnmodifiableListView) return _castDetail;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 @override final  String? error;
 
 /// Create a copy of CastDetailState
@@ -243,12 +239,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CastDetailState&&(identical(other.loadingStatus, loadingStatus) || other.loadingStatus == loadingStatus)&&(identical(other.castDetail, castDetail) || other.castDetail == castDetail)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CastDetailState&&(identical(other.loadingStatus, loadingStatus) || other.loadingStatus == loadingStatus)&&const DeepCollectionEquality().equals(other._castDetail, _castDetail)&&(identical(other.error, error) || other.error == error));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,loadingStatus,castDetail,error);
+int get hashCode => Object.hash(runtimeType,loadingStatus,const DeepCollectionEquality().hash(_castDetail),error);
 
 @override
 String toString() {
@@ -263,11 +259,11 @@ abstract mixin class _$CastDetailStateCopyWith<$Res> implements $CastDetailState
   factory _$CastDetailStateCopyWith(_CastDetailState value, $Res Function(_CastDetailState) _then) = __$CastDetailStateCopyWithImpl;
 @override @useResult
 $Res call({
- LoadingStatus? loadingStatus, CreditResponse? castDetail, String? error
+ LoadingStatus? loadingStatus, List<MovieEntity>? castDetail, String? error
 });
 
 
-@override $CreditResponseCopyWith<$Res>? get castDetail;
+
 
 }
 /// @nodoc
@@ -283,25 +279,13 @@ class __$CastDetailStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? loadingStatus = freezed,Object? castDetail = freezed,Object? error = freezed,}) {
   return _then(_CastDetailState(
 loadingStatus: freezed == loadingStatus ? _self.loadingStatus : loadingStatus // ignore: cast_nullable_to_non_nullable
-as LoadingStatus?,castDetail: freezed == castDetail ? _self.castDetail : castDetail // ignore: cast_nullable_to_non_nullable
-as CreditResponse?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as LoadingStatus?,castDetail: freezed == castDetail ? _self._castDetail : castDetail // ignore: cast_nullable_to_non_nullable
+as List<MovieEntity>?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
-/// Create a copy of CastDetailState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$CreditResponseCopyWith<$Res>? get castDetail {
-    if (_self.castDetail == null) {
-    return null;
-  }
 
-  return $CreditResponseCopyWith<$Res>(_self.castDetail!, (value) {
-    return _then(_self.copyWith(castDetail: value));
-  });
-}
 }
 
 // dart format on

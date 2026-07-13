@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomeState {
 
- LoadingStatus? get loadingStatus; MovieResponse? get movie; String? get error;
+ LoadingStatus? get loadingPopularStatus; LoadingStatus? get loadingUpcomingStatus; List<MovieEntity>? get moviesPopular; List<MovieEntity>? get moviesUpcoming; String? get errorPopular; String? get errorUpcoming;
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $HomeStateCopyWith<HomeState> get copyWith => _$HomeStateCopyWithImpl<HomeState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.loadingStatus, loadingStatus) || other.loadingStatus == loadingStatus)&&(identical(other.movie, movie) || other.movie == movie)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.loadingPopularStatus, loadingPopularStatus) || other.loadingPopularStatus == loadingPopularStatus)&&(identical(other.loadingUpcomingStatus, loadingUpcomingStatus) || other.loadingUpcomingStatus == loadingUpcomingStatus)&&const DeepCollectionEquality().equals(other.moviesPopular, moviesPopular)&&const DeepCollectionEquality().equals(other.moviesUpcoming, moviesUpcoming)&&(identical(other.errorPopular, errorPopular) || other.errorPopular == errorPopular)&&(identical(other.errorUpcoming, errorUpcoming) || other.errorUpcoming == errorUpcoming));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,loadingStatus,movie,error);
+int get hashCode => Object.hash(runtimeType,loadingPopularStatus,loadingUpcomingStatus,const DeepCollectionEquality().hash(moviesPopular),const DeepCollectionEquality().hash(moviesUpcoming),errorPopular,errorUpcoming);
 
 @override
 String toString() {
-  return 'HomeState(loadingStatus: $loadingStatus, movie: $movie, error: $error)';
+  return 'HomeState(loadingPopularStatus: $loadingPopularStatus, loadingUpcomingStatus: $loadingUpcomingStatus, moviesPopular: $moviesPopular, moviesUpcoming: $moviesUpcoming, errorPopular: $errorPopular, errorUpcoming: $errorUpcoming)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $HomeStateCopyWith<$Res>  {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) _then) = _$HomeStateCopyWithImpl;
 @useResult
 $Res call({
- LoadingStatus? loadingStatus, MovieResponse? movie, String? error
+ LoadingStatus? loadingPopularStatus, LoadingStatus? loadingUpcomingStatus, List<MovieEntity>? moviesPopular, List<MovieEntity>? moviesUpcoming, String? errorPopular, String? errorUpcoming
 });
 
 
-$MovieResponseCopyWith<$Res>? get movie;
+
 
 }
 /// @nodoc
@@ -65,27 +65,18 @@ class _$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadingStatus = freezed,Object? movie = freezed,Object? error = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadingPopularStatus = freezed,Object? loadingUpcomingStatus = freezed,Object? moviesPopular = freezed,Object? moviesUpcoming = freezed,Object? errorPopular = freezed,Object? errorUpcoming = freezed,}) {
   return _then(_self.copyWith(
-loadingStatus: freezed == loadingStatus ? _self.loadingStatus : loadingStatus // ignore: cast_nullable_to_non_nullable
-as LoadingStatus?,movie: freezed == movie ? _self.movie : movie // ignore: cast_nullable_to_non_nullable
-as MovieResponse?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+loadingPopularStatus: freezed == loadingPopularStatus ? _self.loadingPopularStatus : loadingPopularStatus // ignore: cast_nullable_to_non_nullable
+as LoadingStatus?,loadingUpcomingStatus: freezed == loadingUpcomingStatus ? _self.loadingUpcomingStatus : loadingUpcomingStatus // ignore: cast_nullable_to_non_nullable
+as LoadingStatus?,moviesPopular: freezed == moviesPopular ? _self.moviesPopular : moviesPopular // ignore: cast_nullable_to_non_nullable
+as List<MovieEntity>?,moviesUpcoming: freezed == moviesUpcoming ? _self.moviesUpcoming : moviesUpcoming // ignore: cast_nullable_to_non_nullable
+as List<MovieEntity>?,errorPopular: freezed == errorPopular ? _self.errorPopular : errorPopular // ignore: cast_nullable_to_non_nullable
+as String?,errorUpcoming: freezed == errorUpcoming ? _self.errorUpcoming : errorUpcoming // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$MovieResponseCopyWith<$Res>? get movie {
-    if (_self.movie == null) {
-    return null;
-  }
 
-  return $MovieResponseCopyWith<$Res>(_self.movie!, (value) {
-    return _then(_self.copyWith(movie: value));
-  });
-}
 }
 
 
@@ -167,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LoadingStatus? loadingStatus,  MovieResponse? movie,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LoadingStatus? loadingPopularStatus,  LoadingStatus? loadingUpcomingStatus,  List<MovieEntity>? moviesPopular,  List<MovieEntity>? moviesUpcoming,  String? errorPopular,  String? errorUpcoming)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.loadingStatus,_that.movie,_that.error);case _:
+return $default(_that.loadingPopularStatus,_that.loadingUpcomingStatus,_that.moviesPopular,_that.moviesUpcoming,_that.errorPopular,_that.errorUpcoming);case _:
   return orElse();
 
 }
@@ -188,10 +179,10 @@ return $default(_that.loadingStatus,_that.movie,_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LoadingStatus? loadingStatus,  MovieResponse? movie,  String? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LoadingStatus? loadingPopularStatus,  LoadingStatus? loadingUpcomingStatus,  List<MovieEntity>? moviesPopular,  List<MovieEntity>? moviesUpcoming,  String? errorPopular,  String? errorUpcoming)  $default,) {final _that = this;
 switch (_that) {
 case _HomeState():
-return $default(_that.loadingStatus,_that.movie,_that.error);case _:
+return $default(_that.loadingPopularStatus,_that.loadingUpcomingStatus,_that.moviesPopular,_that.moviesUpcoming,_that.errorPopular,_that.errorUpcoming);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +199,10 @@ return $default(_that.loadingStatus,_that.movie,_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LoadingStatus? loadingStatus,  MovieResponse? movie,  String? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LoadingStatus? loadingPopularStatus,  LoadingStatus? loadingUpcomingStatus,  List<MovieEntity>? moviesPopular,  List<MovieEntity>? moviesUpcoming,  String? errorPopular,  String? errorUpcoming)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.loadingStatus,_that.movie,_that.error);case _:
+return $default(_that.loadingPopularStatus,_that.loadingUpcomingStatus,_that.moviesPopular,_that.moviesUpcoming,_that.errorPopular,_that.errorUpcoming);case _:
   return null;
 
 }
@@ -223,12 +214,31 @@ return $default(_that.loadingStatus,_that.movie,_that.error);case _:
 @JsonSerializable()
 
 class _HomeState implements HomeState {
-  const _HomeState({this.loadingStatus = LoadingStatus.init, this.movie, this.error});
+  const _HomeState({this.loadingPopularStatus = LoadingStatus.init, this.loadingUpcomingStatus = LoadingStatus.init, final  List<MovieEntity>? moviesPopular, final  List<MovieEntity>? moviesUpcoming, this.errorPopular, this.errorUpcoming}): _moviesPopular = moviesPopular,_moviesUpcoming = moviesUpcoming;
   factory _HomeState.fromJson(Map<String, dynamic> json) => _$HomeStateFromJson(json);
 
-@override@JsonKey() final  LoadingStatus? loadingStatus;
-@override final  MovieResponse? movie;
-@override final  String? error;
+@override@JsonKey() final  LoadingStatus? loadingPopularStatus;
+@override@JsonKey() final  LoadingStatus? loadingUpcomingStatus;
+ final  List<MovieEntity>? _moviesPopular;
+@override List<MovieEntity>? get moviesPopular {
+  final value = _moviesPopular;
+  if (value == null) return null;
+  if (_moviesPopular is EqualUnmodifiableListView) return _moviesPopular;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+ final  List<MovieEntity>? _moviesUpcoming;
+@override List<MovieEntity>? get moviesUpcoming {
+  final value = _moviesUpcoming;
+  if (value == null) return null;
+  if (_moviesUpcoming is EqualUnmodifiableListView) return _moviesUpcoming;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override final  String? errorPopular;
+@override final  String? errorUpcoming;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -243,16 +253,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.loadingStatus, loadingStatus) || other.loadingStatus == loadingStatus)&&(identical(other.movie, movie) || other.movie == movie)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.loadingPopularStatus, loadingPopularStatus) || other.loadingPopularStatus == loadingPopularStatus)&&(identical(other.loadingUpcomingStatus, loadingUpcomingStatus) || other.loadingUpcomingStatus == loadingUpcomingStatus)&&const DeepCollectionEquality().equals(other._moviesPopular, _moviesPopular)&&const DeepCollectionEquality().equals(other._moviesUpcoming, _moviesUpcoming)&&(identical(other.errorPopular, errorPopular) || other.errorPopular == errorPopular)&&(identical(other.errorUpcoming, errorUpcoming) || other.errorUpcoming == errorUpcoming));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,loadingStatus,movie,error);
+int get hashCode => Object.hash(runtimeType,loadingPopularStatus,loadingUpcomingStatus,const DeepCollectionEquality().hash(_moviesPopular),const DeepCollectionEquality().hash(_moviesUpcoming),errorPopular,errorUpcoming);
 
 @override
 String toString() {
-  return 'HomeState(loadingStatus: $loadingStatus, movie: $movie, error: $error)';
+  return 'HomeState(loadingPopularStatus: $loadingPopularStatus, loadingUpcomingStatus: $loadingUpcomingStatus, moviesPopular: $moviesPopular, moviesUpcoming: $moviesUpcoming, errorPopular: $errorPopular, errorUpcoming: $errorUpcoming)';
 }
 
 
@@ -263,11 +273,11 @@ abstract mixin class _$HomeStateCopyWith<$Res> implements $HomeStateCopyWith<$Re
   factory _$HomeStateCopyWith(_HomeState value, $Res Function(_HomeState) _then) = __$HomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- LoadingStatus? loadingStatus, MovieResponse? movie, String? error
+ LoadingStatus? loadingPopularStatus, LoadingStatus? loadingUpcomingStatus, List<MovieEntity>? moviesPopular, List<MovieEntity>? moviesUpcoming, String? errorPopular, String? errorUpcoming
 });
 
 
-@override $MovieResponseCopyWith<$Res>? get movie;
+
 
 }
 /// @nodoc
@@ -280,28 +290,19 @@ class __$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadingStatus = freezed,Object? movie = freezed,Object? error = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadingPopularStatus = freezed,Object? loadingUpcomingStatus = freezed,Object? moviesPopular = freezed,Object? moviesUpcoming = freezed,Object? errorPopular = freezed,Object? errorUpcoming = freezed,}) {
   return _then(_HomeState(
-loadingStatus: freezed == loadingStatus ? _self.loadingStatus : loadingStatus // ignore: cast_nullable_to_non_nullable
-as LoadingStatus?,movie: freezed == movie ? _self.movie : movie // ignore: cast_nullable_to_non_nullable
-as MovieResponse?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+loadingPopularStatus: freezed == loadingPopularStatus ? _self.loadingPopularStatus : loadingPopularStatus // ignore: cast_nullable_to_non_nullable
+as LoadingStatus?,loadingUpcomingStatus: freezed == loadingUpcomingStatus ? _self.loadingUpcomingStatus : loadingUpcomingStatus // ignore: cast_nullable_to_non_nullable
+as LoadingStatus?,moviesPopular: freezed == moviesPopular ? _self._moviesPopular : moviesPopular // ignore: cast_nullable_to_non_nullable
+as List<MovieEntity>?,moviesUpcoming: freezed == moviesUpcoming ? _self._moviesUpcoming : moviesUpcoming // ignore: cast_nullable_to_non_nullable
+as List<MovieEntity>?,errorPopular: freezed == errorPopular ? _self.errorPopular : errorPopular // ignore: cast_nullable_to_non_nullable
+as String?,errorUpcoming: freezed == errorUpcoming ? _self.errorUpcoming : errorUpcoming // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
-/// Create a copy of HomeState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$MovieResponseCopyWith<$Res>? get movie {
-    if (_self.movie == null) {
-    return null;
-  }
 
-  return $MovieResponseCopyWith<$Res>(_self.movie!, (value) {
-    return _then(_self.copyWith(movie: value));
-  });
-}
 }
 
 // dart format on

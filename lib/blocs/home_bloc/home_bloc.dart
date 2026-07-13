@@ -21,22 +21,22 @@ class HomeBloc extends HydratedBloc<HomeEvent, HomeState> {
   }
 
   Future<void> onFetchMoviePopular(HomeEvent event, Emitter<HomeState> emit) async {
-    emit(state.copyWith(loadingStatus: LoadingStatus.loading));
+    emit(state.copyWith(loadingPopularStatus: LoadingStatus.loading));
     try {
       final moviePopular = await movieRepository.fetchPopular();
-      emit(state.copyWith(loadingStatus: LoadingStatus.success, movie: moviePopular));
+      emit(state.copyWith(loadingPopularStatus: LoadingStatus.success, moviesPopular: moviePopular));
     } catch (error) {
-      emit(state.copyWith(loadingStatus: LoadingStatus.failure, error: 'Error: $error'));
+      emit(state.copyWith(loadingPopularStatus: LoadingStatus.failure, errorPopular: 'Error: ${error.toString()}'));
     }
   }
 
   Future<void> onFetchMovieUpcoming(HomeEvent event, Emitter<HomeState> emit) async {
-    emit(state.copyWith(loadingStatus: LoadingStatus.loading));
+    emit(state.copyWith(loadingUpcomingStatus: LoadingStatus.loading));
     try {
       final movieUpcoming = await movieRepository.fetchUpcoming();
-      emit(state.copyWith(loadingStatus: LoadingStatus.success, movie: movieUpcoming));
+      emit(state.copyWith(loadingUpcomingStatus: LoadingStatus.success, moviesUpcoming: movieUpcoming));
     } catch (error) {
-      emit(state.copyWith(loadingStatus: LoadingStatus.failure, error: 'Error: $error'));
+      emit(state.copyWith(loadingUpcomingStatus: LoadingStatus.failure, errorUpcoming: 'Error: ${error.toString()}'));
     }
   }
 
@@ -47,7 +47,7 @@ class HomeBloc extends HydratedBloc<HomeEvent, HomeState> {
 
   @override
   Map<String, dynamic>? toJson(HomeState state) {
-    if (state.loadingStatus == LoadingStatus.success) {
+    if (state.loadingPopularStatus == LoadingStatus.success || state.loadingUpcomingStatus == LoadingStatus.success) {
       return state.toJson(); //chuyển state sang json để lưu vào storage
     }
     return null;

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:movie_finder_app/blocs/movie_detail_bloc/movie_detail_event.dart';
 import 'package:movie_finder_app/models/entities/movie_entity/movie_entity.dart';
-import 'package:movie_finder_app/ui/pages/cast_detail_page.dart';
+import 'package:movie_finder_app/ui/pages/cast_detail_page/cast_detail_page.dart';
 import 'package:movie_finder_app/models/enums/loading_status.dart';
 import 'package:movie_finder_app/core/app_colors.dart';
 import 'package:movie_finder_app/core/app_gradients.dart';
@@ -10,26 +11,25 @@ import 'package:movie_finder_app/core/app_image_paths.dart';
 import 'package:movie_finder_app/core/app_text_styles.dart';
 import 'package:readmore/readmore.dart';
 
-import '../../blocs/cast_detail_bloc/cast_detail_bloc.dart';
-import '../../blocs/cast_detail_bloc/cast_detail_event.dart';
-import '../../blocs/cast_detail_bloc/cast_detail_state.dart';
-import '../../blocs/movie_detail_bloc/movie_detail_bloc.dart';
-import '../../blocs/movie_detail_bloc/movie_detail_event.dart';
-import '../../blocs/movie_detail_bloc/movie_detail_state.dart';
-import '../../core/app_box_shadows.dart';
-import '../../di/injection.dart';
+import '../../../blocs/cast_detail_bloc/cast_detail_bloc.dart';
+import '../../../blocs/cast_detail_bloc/cast_detail_event.dart';
+import '../../../blocs/cast_detail_bloc/cast_detail_state.dart';
+import '../../../blocs/movie_detail_bloc/movie_detail_bloc.dart';
+import '../../../blocs/movie_detail_bloc/movie_detail_state.dart';
+import '../../../core/app_box_shadows.dart';
+import '../../../di/injection.dart';
 
-class MovieDetailUpcomingPage extends StatefulWidget {
+class MovieDetailPage extends StatefulWidget {
   final int movieId;
   final String poster;
 
-  const MovieDetailUpcomingPage({super.key, required this.movieId, required this.poster});
+  const MovieDetailPage({super.key, required this.movieId, required this.poster,});
 
   @override
-  State<MovieDetailUpcomingPage> createState() => _DetailMoviePageState();
+  State<MovieDetailPage> createState() => _DetailMoviePageState();
 }
 
-class _DetailMoviePageState extends State<MovieDetailUpcomingPage> {
+class _DetailMoviePageState extends State<MovieDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,7 +69,7 @@ class _DetailMoviePageState extends State<MovieDetailUpcomingPage> {
                   border: Border.all(width: 1, color: Colors.white.withValues(alpha: 0.3)),
                 ),
                 child: BlocProvider(
-                  create: (context) =>
+                  create: (_) =>
                       sl<MovieDetailBloc>()..add(MovieDetailEvent.fetchMovieDetail(widget.movieId)),
                   child: BlocBuilder<MovieDetailBloc, MovieDetailState>(
                     builder: (context, state) {
@@ -201,7 +201,7 @@ class _DetailMoviePageState extends State<MovieDetailUpcomingPage> {
                                       if (state.loadingStatus == LoadingStatus.loading) {
                                         return Center(child: CircularProgressIndicator());
                                       } else if (state.loadingStatus == LoadingStatus.success) {
-                                        final castDetail = state.castDetail?.cast;
+                                        final castDetail = state.castDetail;
                                         return ListView.builder(
                                           scrollDirection: Axis.horizontal,
                                           itemCount: castDetail?.length ?? 0,

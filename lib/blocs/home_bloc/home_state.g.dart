@@ -7,21 +7,39 @@ part of 'home_state.dart';
 // **************************************************************************
 
 _HomeState _$HomeStateFromJson(Map<String, dynamic> json) => _HomeState(
-  loadingStatus:
-      $enumDecodeNullable(_$LoadingStatusEnumMap, json['loadingStatus']) ??
+  loadingPopularStatus:
+      $enumDecodeNullable(
+        _$LoadingStatusEnumMap,
+        json['loadingPopularStatus'],
+      ) ??
       LoadingStatus.init,
-  movie: json['movie'] == null
-      ? null
-      : MovieResponse.fromJson(json['movie'] as Map<String, dynamic>),
-  error: json['error'] as String?,
+  loadingUpcomingStatus:
+      $enumDecodeNullable(
+        _$LoadingStatusEnumMap,
+        json['loadingUpcomingStatus'],
+      ) ??
+      LoadingStatus.init,
+  moviesPopular: (json['moviesPopular'] as List<dynamic>?)
+      ?.map((e) => MovieEntity.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  moviesUpcoming: (json['moviesUpcoming'] as List<dynamic>?)
+      ?.map((e) => MovieEntity.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  errorPopular: json['errorPopular'] as String?,
+  errorUpcoming: json['errorUpcoming'] as String?,
 );
 
-Map<String, dynamic> _$HomeStateToJson(_HomeState instance) =>
-    <String, dynamic>{
-      'loadingStatus': _$LoadingStatusEnumMap[instance.loadingStatus],
-      'movie': instance.movie,
-      'error': instance.error,
-    };
+Map<String, dynamic> _$HomeStateToJson(
+  _HomeState instance,
+) => <String, dynamic>{
+  'loadingPopularStatus': _$LoadingStatusEnumMap[instance.loadingPopularStatus],
+  'loadingUpcomingStatus':
+      _$LoadingStatusEnumMap[instance.loadingUpcomingStatus],
+  'moviesPopular': instance.moviesPopular,
+  'moviesUpcoming': instance.moviesUpcoming,
+  'errorPopular': instance.errorPopular,
+  'errorUpcoming': instance.errorUpcoming,
+};
 
 const _$LoadingStatusEnumMap = {
   LoadingStatus.init: 'init',

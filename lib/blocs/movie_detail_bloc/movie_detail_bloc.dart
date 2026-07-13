@@ -21,7 +21,7 @@ class MovieDetailBloc extends HydratedBloc<MovieDetailEvent, MovieDetailState> {
             final movieDetail = await movieRepository.fetchDetail(event.movieId);
             emit(state.copyWith(moviesDetail: movieDetail, loadingStatus: LoadingStatus.success));
           } catch (error) {
-            emit(state.copyWith(loadingStatus: LoadingStatus.failure, error: 'Error: $error'));
+            emit(state.copyWith(loadingStatus: LoadingStatus.failure, error: 'Error: ${error.toString()}'));
           }
         },
       );

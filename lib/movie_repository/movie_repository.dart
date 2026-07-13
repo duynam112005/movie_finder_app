@@ -5,13 +5,13 @@ import '../models/responses/movie_response/movie_response.dart';
 import '../movie_api/movie_api.dart';
 
 abstract class MovieRepository {
-  Future<MovieResponse> fetchPopular();
+  Future<List<MovieEntity>> fetchPopular();
 
-  Future<MovieResponse> fetchUpcoming();
+  Future<List<MovieEntity>> fetchUpcoming();
 
   Future<MovieEntity> fetchDetail(int movieId);
 
-  Future<CreditResponse> fetchCredit(int movieId);
+  Future<List<MovieEntity>> fetchCredit(int movieId);
 }
 
 @LazySingleton(as: MovieRepository)
@@ -21,15 +21,15 @@ class MovieRepositoryImpl extends MovieRepository {
   MovieRepositoryImpl(this.movieApi);
 
   @override
-  Future<MovieResponse> fetchPopular() async {
-    final response = await movieApi.getMoviePopular('en-US', 1);
-    return response;
+  Future<List<MovieEntity>> fetchPopular() async {
+    final response = await movieApi.getMoviePopular('en-US', 1); //đây là dữ liệu thô từ API
+    return response.results; //trả về List<MovieEntity> để trả cho Domain
   }
 
   @override
-  Future<MovieResponse> fetchUpcoming() async {
+  Future<List<MovieEntity>> fetchUpcoming() async {
     final response = await movieApi.getMovieUpcoming('en-US', 1);
-    return response;
+    return response.results;
   }
 
   @override
@@ -39,9 +39,9 @@ class MovieRepositoryImpl extends MovieRepository {
   }
 
   @override
-  Future<CreditResponse> fetchCredit(int movieId) async {
+  Future<List<MovieEntity>> fetchCredit(int movieId) async {
     final response = await movieApi.getCreditCast(movieId, 'en-US');
-    return response;
+    return response.cast ?? [];
   }
 }
 

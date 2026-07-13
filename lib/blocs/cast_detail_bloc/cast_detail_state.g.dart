@@ -11,9 +11,9 @@ _CastDetailState _$CastDetailStateFromJson(Map<String, dynamic> json) =>
       loadingStatus:
           $enumDecodeNullable(_$LoadingStatusEnumMap, json['loadingStatus']) ??
           LoadingStatus.init,
-      castDetail: json['castDetail'] == null
-          ? null
-          : CreditResponse.fromJson(json['castDetail'] as Map<String, dynamic>),
+      castDetail: (json['castDetail'] as List<dynamic>?)
+          ?.map((e) => MovieEntity.fromJson(e as Map<String, dynamic>))
+          .toList(),
       error: json['error'] as String?,
     );
 

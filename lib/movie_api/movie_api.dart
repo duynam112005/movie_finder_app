@@ -3,7 +3,6 @@ import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
 
 import '../core/api_constants.dart';
-import '../core/dio_client.dart';
 import '../models/entities/movie_entity/movie_entity.dart';
 import '../models/responses/credit_response/credit_response.dart';
 import '../models/responses/movie_response/movie_response.dart';
